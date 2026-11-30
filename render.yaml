@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sentiment-intelligence
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard/app.py --server.port $PORT --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.15"
